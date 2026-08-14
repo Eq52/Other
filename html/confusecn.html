@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中文简单混淆与AES加密</title>
+  <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.18.2/dist/index.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+  <style>
+      * {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+      }
+
+      body {
+          background: #000;
+          color: #fff;
+          font-family: "SimSun", "Songti SC", "STSong", "Noto Serif SC", serif;
+          min-height: 100vh;
+          padding: 40px 24px;
+          line-height: 1.8;
+      }
+
+      h1 {
+          font-size: 28px;
+          font-weight: normal;
+          letter-spacing: 4px;
+          margin-bottom: 4px;
+          border-bottom: 2px solid #fff;
+          padding-bottom: 12px;
+          display: inline-block;
+      }
+
+      .section {
+          margin-bottom: 28px;
+      }
+
+      .field-label {
+          font-size: 14px;
+          color: #aaa;
+          margin-bottom: 8px;
+          letter-spacing: 2px;
+      }
+
+      textarea {
+          width: 100%;
+          max-width: 800px;
+          height: 120px;
+          background: #111;
+          border: 1px solid #333;
+          color: #fff;
+          padding: 16px;
+          font-size: 16px;
+          resize: vertical;
+          font-family: "SimSun", "Songti SC", "STSong", "Noto Serif SC", serif;
+          line-height: 1.8;
+          outline: none;
+      }
+
+      textarea:focus {
+          border-color: #fff;
+      }
+
+      textarea::placeholder {
+          color: #444;
+      }
+
+      .key-row {
+          display: flex;
+          gap: 16px;
+          align-items: center;
+          flex-wrap: wrap;
+      }
+
+      .key-row input {
+          flex: 1;
+          min-width: 200px;
+          max-width: 400px;
+          background: #111;
+          border: 1px solid #333;
+          color: #fff;
+          padding: 12px 16px;
+          font-size: 15px;
+          font-family: "SimSun", "Songti SC", "STSong", "Noto Serif SC", serif;
+          outline: none;
+      }
+
+      .key-row input:focus {
+          border-color: #fff;
+      }
+
+      .key-row input::placeholder {
+          color: #444;
+      }
+
+      .status-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 8px 16px;
+          border: 1px solid #333;
+          font-size: 13px;
+          color: #888;
+          letter-spacing: 1px;
+      }
+
+      .status-dot {
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #444;
+      }
+
+      .status-pill.aes-mode .status-dot {
+          background: #fff;
+          box-shadow: 0 0 6px #fff;
+      }
+
+      .status-pill.aes-mode {
+          color: #fff;
+          border-color: #fff;
+      }
+
+      .status-pill.std-mode .status-dot {
+          background: #888;
+      }
+
+      .action-bar {
+          display: flex;
+          gap: 16px;
+          margin-bottom: 32px;
+          flex-wrap: wrap;
+      }
+
+      .btn {
+          padding: 12px 32px;
+          border: 1px solid #fff;
+          background: #000;
+          color: #fff;
+          font-size: 15px;
+          cursor: pointer;
+          font-family: "SimSun", "Songti SC", "STSong", "Noto Serif SC", serif;
+          letter-spacing: 2px;
+          transition: all 0.2s;
+      }
+
+      .btn:hover {
+          background: #fff;
+          color: #000;
+      }
+
+      .btn:active {
+          background: #ccc;
+      }
+
+      .btn-clear {
+          border-color: #444;
+          color: #666;
+      }
+
+      .btn-clear:hover {
+          background: #222;
+          color: #aaa;
+          border-color: #666;
+      }
+
+      .output-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 8px;
+          flex-wrap: wrap;
+          gap: 8px;
+      }
+
+      .result-box {
+          width: 100%;
+          max-width: 800px;
+          min-height: 100px;
+          background: #0a0a0a;
+          border: 1px solid #222;
+          padding: 20px;
+          font-size: 15px;
+          word-wrap: break-word;
+          font-family: "SimSun", "Songti SC", "STSong", "Noto Serif SC", serif;
+          color: #fff;
+          line-height: 1.8;
+      }
+
+      .result-box .placeholder {
+          color: #333;
+      }
+
+      .result-box .error-msg {
+          color: #888;
+      }
+
+      .copy-btn {
+          background: transparent;
+          border: 1px solid #333;
+          color: #666;
+          padding: 4px 12px;
+          font-size: 12px;
+          cursor: pointer;
+          font-family: "SimSun", "Songti SC", "STSong", "Noto Serif SC", serif;
+          letter-spacing: 1px;
+          display: none;
+          align-items: center;
+          gap: 4px;
+      }
+
+      .copy-btn:hover {
+          border-color: #fff;
+          color: #fff;
+      }
+
+      .copy-btn.copied {
+          color: #fff;
+          border-color: #fff;
+      }
+
+      .info-footer {
+          margin-top: 32px;
+          padding-top: 20px;
+          border-top: 1px solid #222;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+      }
+
+      .info-item {
+          font-size: 13px;
+          color: #444;
+          line-height: 1.6;
+          letter-spacing: 1px;
+      }
+
+      .info-item strong {
+          color: #666;
+      }
+
+      .info-item.warning {
+          color: #555;
+      }
+
+      .info-item.safe {
+          color: #666;
+      }
+
+      @media (max-width: 600px) {
+          body {
+              padding: 20px 16px;
+          }
+          h1 {
+              font-size: 22px;
+          }
+          .action-bar {
+              flex-direction: column;
+          }
+          .btn {
+              width: 100%;
+          }
+          .key-row {
+              flex-direction: column;
+              align-items: stretch;
+          }
+          .key-row input {
+              max-width: none;
+          }
+      }
+  </style>
+</head>
+<body>
+
+<h1>中文简单混淆与AES加密</h1>
+
+<div class="section">
+  <div class="field-label">输入内容</div>
+  <textarea id="input-text" placeholder="输入中文（如：你好2024）或密文"></textarea>
+</div>
+
+<div class="section">
+  <div class="field-label">密钥设置</div>
+  <div class="key-row">
+      <input type="password" id="secret-key" placeholder="设置密钥（留空则使用标准替换模式）">
+      <div class="status-pill std-mode" id="key-status">
+          <span class="status-dot"></span>
+          <span class="status-text">标准模式</span>
+      </div>
+  </div>
+</div>
+
+<div class="action-bar">
+  <button id="btn-encrypt" class="btn">加密</button>
+  <button id="btn-decrypt" class="btn">解密</button>
+  <button id="btn-clear" class="btn btn-clear">清空</button>
+</div>
+
+<div class="section">
+  <div class="output-header">
+      <div class="field-label">转换结果</div>
+      <button class="copy-btn" id="btn-copy">复制</button>
+  </div>
+  <div class="result-box" id="result-box">
+      <span class="placeholder">在此处显示结果</span>
+  </div>
+</div>
+
+<div class="info-footer">
+  <div class="info-item safe" id="info-aes" style="display:none;">
+      <strong>当前为 安全模式 </strong>：超级难被破解的方式，采用 AES-256-CBC。
+  </div>
+  <div class="info-item" id="info-standard">
+      <strong>当前为 标准模式 </strong>：比较难以被破解，用来玩玩就好。
+  </div>
+  <div class="info-item warning">
+      解密时请务必使用相同的密钥，否则无法还原。
+  </div>
+</div>
+
+  <script src="/Other/js/confusecn.js"></script>
+
+</body>
+</html>
