@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>元旦 · 成都一日 — 2027.01.01</title>
+<style>
+:root{
+  --paper:#f6f2e8; --ink:#1b1a17; --soft:#6d675c; --faint:#9a9384;
+  --rule:#d9d1bf; --accent:#a83a28; --accent-soft:#c25a45;
+  --ok:#3f6b4f; --warn:#b06a1c; --dead:#9a9384;
+  --mono:"SF Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#171512;--ink:#ece7db;--soft:#a8a193;--faint:#7a7365;--rule:#342f27;
+    --accent:#e0654d;--accent-soft:#c4553f;--ok:#7fae92;--warn:#d89a4a;--dead:#6f685b;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:15px;line-height:1.65;letter-spacing:.01em;
+  -webkit-font-smoothing:antialiased;
+}
+.page{max-width:780px;margin:0 auto;padding:0 22px 96px}
+::selection{background:var(--accent);color:var(--paper)}
+
+/* ---------- 页面导航 ---------- */
+.pagenav{display:flex;gap:0;border-bottom:1px solid var(--rule);margin:0 0 4px}
+.pagenav a{
+  display:flex;align-items:baseline;gap:8px;padding:14px 20px 12px 0;margin-right:22px;
+  font-size:13px;font-weight:600;color:var(--soft);text-decoration:none;
+  border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s;
+}
+.pagenav a small{font-family:var(--mono);font-size:10px;font-weight:400;color:var(--faint)}
+.pagenav a:hover{color:var(--ink)}
+.pagenav a.cur{color:var(--accent);border-bottom-color:var(--accent)}
+.pagenav a.cur small{color:var(--accent-soft)}
+
+/* ---------- 版头 ---------- */
+header{padding:44px 0 0}
+.kicker{
+  display:flex;align-items:baseline;gap:10px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--soft);
+}
+.kicker .rule{flex:1;height:1px;background:var(--rule);align-self:center}
+.cover{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-top:14px}
+h1{
+  margin:0;font-family:var(--serif);font-weight:900;line-height:1.02;
+  font-size:clamp(44px,10.5vw,82px);letter-spacing:-.01em;
+}
+h1 em{font-style:normal;color:var(--accent)}
+.bigdate{
+  font-family:var(--mono);font-weight:700;line-height:.9;
+  font-size:clamp(38px,8.5vw,68px);color:var(--rule);text-align:right;
+  user-select:none;letter-spacing:-.04em;
+}
+.bigdate small{display:block;font-size:11px;letter-spacing:.2em;color:var(--faint);margin-top:6px;font-weight:500}
+.deck{margin:16px 0 0;font-size:15px;color:var(--soft);max-width:38em}
+.deck b{color:var(--ink);font-weight:600}
+
+/* 路线带 */
+.route{margin:26px 0 0;display:flex;gap:0;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.route .stop{
+  flex:1 1 0;min-width:96px;position:relative;padding:14px 8px 0 0;
+}
+.route .stop::before{
+  content:"";position:absolute;top:6px;left:0;right:0;height:1px;background:var(--rule);
+}
+.route .stop:last-child::before{right:0}
+.route .stop i{
+  position:absolute;top:1px;left:0;width:11px;height:11px;border-radius:50%;
+  background:var(--paper);border:2px solid var(--accent);
+}
+.route .stop:last-child i{background:var(--accent)}
+.route .stop span{font-family:var(--mono);font-size:10px;color:var(--faint);display:block;margin-bottom:1px}
+.route .stop b{font-size:12.5px;font-weight:600;display:block;line-height:1.3}
+
+/* 基础要素 */
+.meta{
+  display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:24px;padding:12px 0;
+  border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);
+  font-family:var(--mono);font-size:11px;color:var(--soft);
+}
+.meta b{color:var(--ink);font-weight:600}
+.meta span::before{content:"／ ";color:var(--faint)}
+
+section{margin-top:56px}
+.head{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+.head .no{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.1em}
+.head h2{margin:0;font-family:var(--serif);font-size:23px;font-weight:800;letter-spacing:.01em}
+.head .sub{font-size:12px;color:var(--faint);margin-left:auto;text-align:right;font-family:var(--mono)}
+.head::after{content:"";display:none}
+
+/* 01 必办 */
+.todo{display:grid;gap:0;border-top:1px solid var(--rule)}
+.todo .item{
+  display:grid;grid-template-columns:46px 1fr;gap:0 14px;padding:16px 0;
+  border-bottom:1px solid var(--rule);
+}
+.todo .n{font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:3px}
+.todo .n em{font-style:normal;font-family:var(--mono);font-size:22px;line-height:1;display:block;font-weight:700}
+.todo .n b{font-size:11px;display:block;font-weight:500;color:var(--soft);margin-top:2px;letter-spacing:.1em}
+.todo h3{margin:0;font-size:15px;font-weight:700;letter-spacing:.01em}
+.todo p{margin:3px 0 0;font-size:12.5px;color:var(--soft)}
+.todo .due{
+  display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;
+  color:var(--paper);background:var(--accent);padding:2px 7px;margin-left:8px;
+  vertical-align:2px;border-radius:2px;
+}
+.todo .due.soft{background:transparent;color:var(--accent);border:1px solid var(--accent);}
+
+/* 冲突带 */
+.conflict{margin:6px 0 0}
+.conflict .bar{display:flex;height:40px;border-radius:1px;overflow:hidden;position:relative}
+.conflict .bar span{display:flex;align-items:center;justify-content:center;font-size:10px;font-family:var(--mono);letter-spacing:.08em}
+.c-day{flex:0 0 62%;background:#efe3b4}
+.c-dusk{flex:0 0 8%;background:#e9b077;color:#5a3510}
+.c-night{flex:0 0 30%;background:#3c4a66;color:#cfd6e4}
+@media (prefers-color-scheme:dark){.c-day{background:#3b3421;color:#cdc08e}.c-dusk{background:#553c22;color:#e6b486}.c-night{background:#1d2537;color:#8b99b5}}
+.conflict .scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--faint);margin-top:5px}
+.conflict .note{margin:14px 0 0;font-size:13.5px;line-height:1.75;border-left:2px solid var(--accent);padding-left:14px;color:var(--soft)}
+.conflict .note b{color:var(--ink)}
+
+/* 02 方案切换（纯 CSS） */
+.plans{position:relative}
+.plans input{position:absolute;opacity:0;pointer-events:none}
+.tabbar{display:flex;gap:0;border-bottom:1px solid var(--rule)}
+.tabbar label{
+  padding:10px 16px 9px 0;margin-right:22px;cursor:pointer;font-size:13px;color:var(--soft);
+  border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s;
+  font-weight:600;letter-spacing:.02em;
+}
+.tabbar label small{display:block;font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.05em;color:var(--faint)}
+.tabbar label:hover{color:var(--ink)}
+#pa:checked~.tabbar label[for=pa],
+#pb:checked~.tabbar label[for=pb],
+#pc:checked~.tabbar label[for=pc]{color:var(--accent);border-bottom-color:var(--accent)}
+#pa:checked~.tabbar label[for=pa] small,
+#pb:checked~.tabbar label[for=pb] small,
+#pc:checked~.tabbar label[for=pc] small{color:var(--accent-soft)}
+.plan{display:none;padding-top:26px}
+#pa:checked~.plan-a,
+#pb:checked~.plan-b,
+#pc:checked~.plan-c{display:block}
+.plan .verdict{font-size:13px;color:var(--soft);margin:0 0 22px;max-width:44em}
+.plan .verdict b{color:var(--accent);font-weight:600}
+.plan .caution{
+  margin:-10px 0 24px;padding:11px 14px;border-left:2px solid var(--warn);
+  background:rgba(176,106,28,.08);font-size:12.5px;line-height:1.75;color:var(--soft);
+}
+.plan .caution b{color:var(--ink);font-weight:650}
+
+/* 竖向时间线 */
+.tl{display:grid;grid-template-columns:74px 20px 1fr;column-gap:0;row-gap:0;margin:0}
+.tl .t{font-family:var(--mono);font-size:12px;text-align:right;padding:0 10px 22px 0;color:var(--soft);font-variant-numeric:tabular-nums;padding-top:2px}
+.tl .m{position:relative}
+.tl .m::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:1px;background:var(--rule)}
+.tl .m:last-of-type::before{display:none}
+.tl .m::after{
+  content:"";position:absolute;left:2px;top:6px;width:9px;height:9px;border-radius:50%;
+  background:var(--paper);border:2px solid var(--soft);
+}
+.tl .m.key::after{border-color:var(--accent);background:var(--accent)}
+.tl .m.train::after{border-color:var(--ok);background:var(--ok)}
+.tl .m.warn::after{border-color:var(--warn);background:var(--warn)}
+.tl .m.transit ~ .t{color:var(--faint)}
+.tl .m.transit ~ .c h4{font-weight:500;color:var(--soft);font-size:13.5px}
+.tl .c{padding:0 0 22px 0}
+.tl .c h4{margin:0;font-size:14.5px;font-weight:650;line-height:1.45}
+.tl .c .d{font-size:12.5px;color:var(--faint);margin-top:2px}
+.tl .c .len{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-left:8px;letter-spacing:.02em}
+.tl .c .nav{
+  display:inline-block;margin-left:8px;font-family:var(--mono);font-size:10.5px;
+  color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;
+}
+.tl .c .nav:hover{border-bottom-color:var(--accent)}
+.tl .m.train ~ .c h4{color:var(--ok)}
+
+/* 03 车次 */
+.sched{border-top:1px solid var(--ink)}
+.station{padding:16px 0 8px;border-bottom:1px solid var(--rule)}
+.station h3{margin:0 0 10px;font-size:14px;font-weight:700;display:flex;align-items:baseline;gap:10px}
+.station h3 small{font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.08em;font-weight:400}
+.tr{display:grid;grid-template-columns:5.4em 7.4em 1fr auto;align-items:baseline;column-gap:10px;
+  padding:6px 0;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tr .code{font-family:var(--mono);font-weight:600;font-size:12.5px}
+.tr .time{font-family:var(--mono);font-size:12.5px;color:var(--soft);white-space:nowrap}
+.tr .status{font-size:11.5px;display:flex;align-items:center;gap:5px;justify-content:flex-end}
+.tr .status i{width:6px;height:6px;border-radius:50%;display:inline-block}
+.tr .status.ok i{background:var(--ok)} .tr .status.ok{color:var(--ok)}
+.tr .status.warn i{background:var(--warn)} .tr .status.warn{color:var(--warn)}
+.tr .status.dead{color:var(--dead)} .tr .status.dead i{background:var(--rule)}
+.tr .status.best{color:var(--accent);font-weight:700}
+.tr .status.best i{background:var(--accent)}
+.tr.dead .code,.tr.dead .time{color:var(--dead);text-decoration:line-through;text-decoration-thickness:1px}
+
+/* 04 地点 */
+.hint{margin:14px 0 0;font-size:12px;color:var(--faint);line-height:1.75}
+.place{display:flex;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:13.5px}
+.place .idx{font-family:var(--mono);font-size:10.5px;color:var(--faint);width:22px;flex:none}
+.place b{font-weight:600}
+.place .addr{color:var(--faint);font-size:12px}
+.place a{margin-left:auto;flex:none;font-family:var(--mono);font-size:11px;color:var(--accent);text-decoration:none}
+.place a:hover{text-decoration:underline}
+
+.hint{margin:14px 0 0;font-size:12px;color:var(--faint);line-height:1.75}
+
+/* 06 费用 */
+.ledger{width:100%;border-collapse:collapse;font-size:13.5px}
+.ledger td{padding:9px 0;border-bottom:1px solid var(--rule)}
+.ledger td:last-child{text-align:right;font-family:var(--mono);font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ledger tr.total td{border-bottom:none;border-top:1px solid var(--ink);font-weight:700;padding-top:11px}
+
+footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--rule);font-size:11.5px;color:var(--faint);line-height:1.9}
+footer b{color:var(--soft);font-weight:600}
+
+@media (max-width:520px){
+  .page{padding-left:18px;padding-right:18px}
+  .pagenav a{padding:12px 12px 10px 0;margin-right:12px;font-size:12px;white-space:nowrap}
+  .pagenav a small{display:none}
+  .cover{flex-direction:column;align-items:flex-start;gap:10px}
+  .bigdate{text-align:left;font-size:34px}
+  .bigdate small{display:inline;margin-left:8px}
+  .route{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px;overflow:visible;padding-bottom:0}
+  .route .stop{padding:0 0 0 16px;min-width:0}
+  .route .stop::before{display:none}
+  .route .stop i{top:5px;left:0;width:9px;height:9px}
+  .route .stop b{font-size:12px;white-space:normal}
+  .tl{grid-template-columns:58px 16px 1fr}
+  .tl .t{font-size:11px;padding-right:8px}
+  .tl .m::before{left:5px}.tl .m::after{left:1px}
+  .tr{grid-template-columns:4.8em 7em 1fr auto;column-gap:6px;font-size:12px}
+  .head .sub{display:none}
+}
+@media print{
+  body{background:#fff;color:#000}
+  .plans input{display:none}
+  .plan{display:block!important;page-break-after:always}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav class="pagenav" aria-label="页面切换">
+  <a href="yuandan.html" class="cur">1月1日 · 当天安排<small>周五</small></a>
+  <a href="day2.html">1月2日 · 车票信息<small>周六</small></a>
+</nav>
+
+<header>
+  <div class="kicker"><span>CHENGDU · ONE DAY</span><span class="rule"></span><span>2027 · 01 · 01 · FRI</span></div>
+  <div class="cover">
+    <h1>元旦，<br>在成都<em>走一天</em></h1>
+    <div class="bigdate">01.01<small>周五</small></div>
+  </div>
+  <p class="deck">从<i>天府广场</i>的博物馆出发，穿过春熙路的人潮，在城东吃一顿火锅，赶一场日落和亮灯，再坐地铁 + 302 路回<b>崇州</b>。</p>
+
+  <div class="route" aria-label="行程路线">
+    <div class="stop"><i></i><span>P1</span><b>天府广场</b></div>
+    <div class="stop"><i></i><span>P2</span><b>IFS · 春熙路</b></div>
+    <div class="stop"><i></i><span>P3</span><b>东郊记忆</b></div>
+    <div class="stop"><i></i><span>P4</span><b>坝坝老火锅</b></div>
+    <div class="stop"><i></i><span>P5</span><b>东门市井</b></div>
+    <div class="stop"><i></i><span>P6</span><b>回崇州</b></div>
+  </div>
+
+  <div class="meta">
+    <span>同行 <b>7–8 人</b></span>
+    <span>日落 <b>18:12</b> · 亮灯 <b>18:20</b></span>
+    <span>302 末班 <b>21:15</b></span>
+    <span>人均 <b>¥115–125</b></span>
+  </div>
+</header>
+
+<!-- 01 -->
+<section id="s1">
+  <div class="head"><span class="no">01</span><h2>出发前，三件事</h2><span class="sub">现在就办</span></div>
+  <div class="todo">
+    <div class="item">
+      <div class="n"><em>1</em><b>票</b></div>
+      <div>
+        <h3>回程：晚班放票了，先看这一条<span class="due">立刻</span></h3>
+        <p><b>① 快、不看灯：</b><b>C1636 成都东 18:44 → 崇州 19:19</b>（东站最晚有票）；备选 C581 成都西 18:41、C636 成都南 17:30（13 张）。<br><b>② 看灯 + 坐火车，现在成立：</b>12-23 晚 <b>C583 成都西 19:14 → 19:30（17 张）</b>、<b>C650 成都南 22:05 → 22:29（14 张）</b>重新放票，此前售罄。锦里 18:30 打车到成都西赶 C583；双子塔打车到成都南赶 C650。<br><b>③ 最稳、最省：</b>东门市井 18:30 走 7/4 号线 + 302 路，约 20:39 到唐人街，¥10/人（万盛末班 21:15）。<br><b>中午班次：</b>C518 成都东 12:11 已售罄、成都南 12:23 仅剩 1 张；C620 成都南 12:14 有票。没有 C3354 这个号。<br><b>7–8 人注意：</b>12306 一单最多 5 人，拆成 5+3 两单同时抢同一车次。</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="n"><em>2</em><b>约</b></div>
+      <div>
+        <h3>预约成都博物馆<span class="due soft">每晚 19:00</span></h3>
+        <p>免费，提前 14 天放票，限流 2 万人。1/1 是周五，开放 <b>9:00–20:30</b>。想顺路加科技馆的话，<b>12/29 17:00</b> 才能抢、只有 8000 张。<br><b>7–8 人注意：</b>一个账号通常最多约 5 人，要备 2 个账号分头约，提前把 8 个身份证号存进常用观展人。</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="n"><em>3</em><b>证</b></div>
+      <div>
+        <h3>带身份证原件，背下身份证号<span class="due soft">出发前</span></h3>
+        <p>预约、验票、进站全程都要用；户口簿也可以。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="conflict" style="margin-top:26px">
+    <div class="bar" role="img" aria-label="白天到夜晚的时间带，日落18点12分，末班车18点44分">
+      <span class="c-day">白 天</span><span class="c-dusk">黄昏</span><span class="c-night">天 黑 · 亮 灯</span>
+    </div>
+    <div class="scale"><span>15:00</span><span>16:00</span><span>17:00</span><span>18:00</span><span>19:00</span></div>
+    <p class="note">日落 <b>18:12</b>，亮灯 <b>18:20</b>。东站最晚的 C1636 是 18:44 发车，来不及；但 <b>C583 成都西 19:14（17 张）、C650 成都南 22:05（14 张）已重新放票</b>——<b>看灯 + 当天坐火车回，现在能两全</b>。<br><b>东门市井（方案 A）仍建议走 302 路：</b>18:30 离开，7/4 号线 + 302 路约 20:39 到唐人街；想看灯又想坐火车，可改走方案 C 锦里接 C583，或方案 B 双子塔接 C650（到崇州较晚）。</p>
+  </div>
+</section>
+
+<!-- 02 -->
+<section id="s2">
+  <div class="head"><span class="no">02</span><h2>三条路线</h2><span class="sub">点标题切换</span></div>
+  <div class="plans">
+    <input type="radio" name="plan" id="pa" checked>
+    <input type="radio" name="plan" id="pb">
+    <input type="radio" name="plan" id="pc">
+    <div class="tabbar">
+      <label for="pa" role="tab">A · 东门市井看灯<small>A ／ 推荐</small></label>
+      <label for="pb" role="tab">B · 双子塔看灯<small>B ／ 地标夜景</small></label>
+      <label for="pc" role="tab">C · 锦里<small>C ／ 备选</small></label>
+    </div>
+
+    <!-- A -->
+    <div class="plan plan-a">
+      <p class="verdict"><b>推荐 · 看灯线。</b>上午天府广场、中午春熙路、下午到晚上全在城东一条线，不折返；火锅 70 分钟、东郊记忆 1.5 小时、东门市井留到 18:30，18:20 亮灯后走，地铁 7/4 号线 + 302 路约 20:40 到唐人街。</p>
+      <p class="caution"><b>两种收尾，自己选：</b>① 想看成灯 → 18:30 从东门市井走，地铁 + 302 路，约 20:40 到唐人街（2h10m、¥10/人，302 末班 21:15）；② 想快 → 17:57 走，C1636 18:44 发车、19:19 到崇州站（35 分钟），但那时灯还没亮。走 ② 就别在东门市井等灯，走 ① 就别买 C1636 的票。<br><b>12-23 更新：</b>若想看灯又想坐火车，可改走<b>方案 C 锦里</b>——18:30 打车约 21 分钟到成都西站，赶 <b>C583 19:14 → 19:30</b>（17 张）；或<b>方案 B 双子塔</b>打车 13 分钟到成都南站，赶 <b>C650 22:05 → 22:29</b>（14 张，但到家较晚）。</p>
+      <div class="tl">
+        <div class="t">09:45</div><div class="m"></div><div class="c"><h4>天府广场集合</h4><div class="d">比 10:00 提前 15 分钟，给安检留缓冲</div></div>
+        <div class="t">09:45</div><div class="m"></div><div class="c"><h4>步行到成都博物馆<span class="len">5′ · 459m</span></h4></div>
+        <div class="t">09:51</div><div class="m"></div><div class="c"><h4>存包、安检入馆<span class="len">14′</span></h4></div>
+        <div class="t">10:05</div><div class="m"></div><div class="c"><h4>成都博物馆<span class="len">1h25</span></h4><div class="d">皮影木偶展、汉代陶俑；周五开到 20:30</div></div>
+        <div class="t">11:30</div><div class="m"></div><div class="c"><h4>地铁 2 号线到春熙路，步行至大慈寺<span class="len">28′</span></h4></div>
+        <div class="t">11:58</div><div class="m key"></div><div class="c"><h4>大慈寺<span class="len">17′</span></h4><div class="d">免费，太古里旁 <a class="nav" href="https://uri.amap.com/marker?position=104.083791,30.654243&name=%E5%A4%A7%E6%85%88%E5%AF%BA&callnative=1" target="_blank" rel="noopener">高德 ↗</a></div></div>
+        <div class="t">12:15</div><div class="m"></div><div class="c"><h4>步行到 IFS<span class="len">5′ · 409m</span></h4></div>
+        <div class="t">12:20</div><div class="m key"></div><div class="c"><h4>IFS 爬墙熊猫打卡<span class="len">15′</span></h4><div class="d">春熙路 D 口一带 · IFS 7 楼平台 <a class="nav" href="https://uri.amap.com/marker?position=104.080816,30.655441&name=%E6%98%A5%E7%86%99%E8%B7%AFIFS%E7%88%AC%E5%A2%99%E5%A4%A7%E7%86%8A%E7%8C%AB%E6%89%93%E5%8D%A1%E7%82%B9&callnative=1" target="_blank" rel="noopener">高德 ↗</a></div></div>
+        <div class="t">12:35</div><div class="m key"></div><div class="c"><h4>烤匠 · 午餐<span class="len">45′</span></h4><div class="d">IFS 7 楼 L707，47.4 元/人</div></div>
+        <div class="t">13:20</div><div class="m"></div><div class="c"><h4>2 号线 → 东大路换 8 号线 → 东郊记忆<span class="len">48′</span></h4><div class="d">含步行 849m；春熙路 C 口进站，别走反</div></div>
+        <div class="t">14:08</div><div class="m key"></div><div class="c"><h4>东郊记忆<span class="len">1h37</span></h4><div class="d">免费开放式园区 <a class="nav" href="https://uri.amap.com/marker?position=104.122906,30.668697&name=%E4%B8%9C%E9%83%8A%E8%AE%B0%E5%BF%86&callnative=1" target="_blank" rel="noopener">高德 ↗</a></div></div>
+        <div class="t">15:45</div><div class="m"></div><div class="c"><h4>打车到崔家店<span class="len">8′ · 1.6km</span></h4></div>
+        <div class="t">15:53</div><div class="m key"></div><div class="c"><h4>坝坝老火锅<span class="len">1h07</span></h4><div class="d">45.22 元/人；舅舅报销就免费</div></div>
+        <div class="t">17:00</div><div class="m"></div><div class="c"><h4>打车到东门市井<span class="len">16′ · 6.8km</span></h4><div class="d">公交要 100 分钟，必须打车</div></div>
+        <div class="t">17:16</div><div class="m key"></div><div class="c"><h4>东门市井<span class="len">1h14</span></h4><div class="d">灯会、小吃；18:12 日落、18:20 亮灯，等灯亮拍完再走 <a class="nav" href="https://uri.amap.com/marker?position=104.125115,30.617677&name=%E4%B8%9C%E9%97%A8%E5%B8%82%E4%BA%95&callnative=1" target="_blank" rel="noopener">高德 ↗</a></div></div>
+        <div class="t">18:30</div><div class="m"></div><div class="c"><h4>步行到狮子山站 A1 口<span class="len">5′ · 250m</span></h4></div>
+        <div class="t">18:35</div><div class="m"></div><div class="c"><h4>7 号线内环 狮子山 → 文化宫<span class="len">35′</span></h4><div class="d">环线内环，往火车北站方向</div></div>
+        <div class="t">19:10</div><div class="m"></div><div class="c"><h4>文化宫换 4 号线（往万盛）<span class="len">32′</span></h4></div>
+        <div class="t">19:42</div><div class="m"></div><div class="c"><h4>万盛站出站，换 302 路<span class="len">10′</span></h4><div class="d">末班 21:15，这里留了 1.5 小时缓冲</div></div>
+        <div class="t">19:52</div><div class="m train"></div><div class="c"><h4>崇州 302 路 万盛 → 唐安东路<span class="len">47′</span></h4><div class="d">¥2，间隔 20–30 分钟；7–8 人一起上</div></div>
+        <div class="t">20:39</div><div class="m key"></div><div class="c"><h4>到崇州唐人街<span class="len">全程 2h10m</span></h4><div class="d">含等车步行共 ¥10/人；比 C1636 慢 1.5 小时，但看到了灯</div></div>
+      </div>
+    </div>
+
+    <!-- B -->
+    <div class="plan plan-b">
+      <p class="verdict"><b>想去看双子塔地标夜景就选这个。</b>火锅、东郊记忆时间更从容，18:20 双子塔亮灯后，18:30 打车 2.3km 到锦城广场东，走 18 号线 → 9 号线 → 4 号线 → 302 路，约 20:39 到唐人街。想早点走、不看灯，就坐 17:30 的 C636（13 张）。</p>
+      <div class="tl">
+        <div class="t">09:45</div><div class="m"></div><div class="c"><h4>天府广场集合 → 博物馆</h4></div>
+        <div class="t">10:05</div><div class="m key"></div><div class="c"><h4>成都博物馆<span class="len">1h10</span></h4><div class="d">比方案 A 少 15 分钟</div></div>
+        <div class="t">11:15</div><div class="m"></div><div class="c"><h4>春熙路 · 大慈寺 · 熊猫 · 烤匠<span class="len">连走带吃</span></h4></div>
+        <div class="t">12:55</div><div class="m"></div><div class="c"><h4>地铁到东郊记忆<span class="len">48′</span></h4></div>
+        <div class="t">13:43</div><div class="m key"></div><div class="c"><h4>东郊记忆<span class="len">1h20</span></h4></div>
+        <div class="t">15:03</div><div class="m"></div><div class="c"><h4>打车到崔家店<span class="len">8′</span></h4></div>
+        <div class="t">15:11</div><div class="m key"></div><div class="c"><h4>坝坝老火锅<span class="len">1h15</span></h4><div class="d">吃得比方案 A 更久</div></div>
+        <div class="t">16:26</div><div class="m"></div><div class="c"><h4>打车到双子塔<span class="len">22′ · 15.7km</span></h4></div>
+        <div class="t">16:48</div><div class="m key"></div><div class="c"><h4>金融城 · 双子塔<span class="len">1h42</span></h4><div class="d">顺路逛 SKP / 环球中心；18:12 日落、18:20 亮灯 <a class="nav" href="https://uri.amap.com/marker?position=104.060512,30.582369&name=%E6%88%90%E9%83%BD%E9%87%91%E8%9E%8D%E5%9F%8E%E5%8F%8C%E5%AD%90%E5%A1%94&callnative=1" target="_blank" rel="noopener">高德 ↗</a></div></div>
+        <div class="t">18:30</div><div class="m warn"></div><div class="c"><h4>打车到锦城广场东<span class="len">12′ · 2.3km</span></h4><div class="d">7–8 人分 2 辆；或步行 30 分钟</div></div>
+        <div class="t">18:42</div><div class="m"></div><div class="c"><h4>18 号线 → 9 号线 → 4 号线<span class="len">1h</span></h4><div class="d">锦城广场东（18）→ 孵化园（9）→ 成都西站（4）→ 万盛</div></div>
+        <div class="t">19:42</div><div class="m"></div><div class="c"><h4>万盛站换 302 路<span class="len">10′</span></h4><div class="d">末班 21:15，预留 1.5 小时缓冲</div></div>
+        <div class="t">19:52</div><div class="m train"></div><div class="c"><h4>崇州 302 路 万盛 → 唐安东路<span class="len">47′</span></h4><div class="d">¥2，间隔 20–30 分钟</div></div>
+        <div class="t">20:39</div><div class="m key"></div><div class="c"><h4>到崇州唐人街<span class="len">全程 2h07</span></h4><div class="d">与东门市井版耗时相近；想赶高铁就 17:30 C636（13 张）</div></div>
+      </div>
+    </div>
+
+    <!-- C -->
+    <div class="plan plan-c">
+      <p class="verdict"><b>备选。</b>火锅能坐满 1 小时，但锦里只逛 38 分钟、仍在白天看不到夜景；两段连接都远，得全程打车，收尾坐 C581 成都西 18:41。</p>
+      <div class="tl">
+        <div class="t">09:45</div><div class="m"></div><div class="c"><h4>天府广场集合 → 博物馆</h4></div>
+        <div class="t">10:05</div><div class="m key"></div><div class="c"><h4>成都博物馆<span class="len">1h25</span></h4></div>
+        <div class="t">11:30</div><div class="m"></div><div class="c"><h4>春熙路 · 大慈寺 · 熊猫 · 烤匠<span class="len">50′</span></h4></div>
+        <div class="t">12:50</div><div class="m"></div><div class="c"><h4>地铁到东郊记忆<span class="len">48′</span></h4></div>
+        <div class="t">13:38</div><div class="m key"></div><div class="c"><h4>东郊记忆<span class="len">1h52</span></h4></div>
+        <div class="t">15:30</div><div class="m"></div><div class="c"><h4>打车到崔家店<span class="len">8′</span></h4></div>
+        <div class="t">15:38</div><div class="m key"></div><div class="c"><h4>坝坝老火锅<span class="len">1h</span></h4></div>
+        <div class="t">16:38</div><div class="m"></div><div class="c"><h4>打车到锦里<span class="len">28′ · 10.4km</span></h4></div>
+        <div class="t">17:06</div><div class="m warn"></div><div class="c"><h4>锦里古街<span class="len">38′</span></h4><div class="d">还在白天，看不到夜景 <a class="nav" href="https://uri.amap.com/marker?position=104.049828,30.645994&name=%E9%94%A6%E9%87%8C%E5%8F%A4%E8%A1%97&callnative=1" target="_blank" rel="noopener">高德 ↗</a></div></div>
+        <div class="t">17:44</div><div class="m"></div><div class="c"><h4>打车到成都西站<span class="len">21′ · 12.1km</span></h4></div>
+        <div class="t">18:05</div><div class="m"></div><div class="c"><h4>进站、候车<span class="len">36′</span></h4></div>
+        <div class="t">18:41</div><div class="m train"></div><div class="c"><h4>C581 成都西 → 崇州<span class="len">21′</span></h4><div class="d">19:02 到；二等座有票</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section id="s3">
+  <div class="head"><span class="no">03</span><h2>回程车次</h2><span class="sub">12306 实查 · 12-23 21:40</span></div>
+  <div class="sched">
+    <div class="station">
+      <h3>成都东站<small>EAST</small></h3>
+      <div class="tr"><span class="code">C514</span><span class="time">10:08 → 10:38</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr dead"><span class="code">C518</span><span class="time">12:11 → 12:46</span><span></span><span class="status dead"><i></i>售罄</span></div>
+      <div class="tr"><span class="code">C1730</span><span class="time">13:26 → 13:56</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr dead"><span class="code">C526</span><span class="time">14:33 → 15:08</span><span></span><span class="status dead"><i></i>售罄</span></div>
+      <div class="tr"><span class="code">C1636</span><span class="time">18:44 → 19:19</span><span></span><span class="status best"><i></i>有票 · 最晚可买</span></div>
+    </div>
+    <div class="station">
+      <h3>成都南站<small>SOUTH</small></h3>
+      <div class="tr"><span class="code">C620</span><span class="time">12:14 → 12:37</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr warn"><span class="code">C518</span><span class="time">12:23 → 12:46</span><span></span><span class="status warn"><i></i>仅剩 1 张</span></div>
+      <div class="tr"><span class="code">C636</span><span class="time">17:30 → 17:53</span><span></span><span class="status warn"><i></i>仅剩 13 张</span></div>
+      <div class="tr dead"><span class="code">C646</span><span class="time">20:15 → 20:39</span><span></span><span class="status dead"><i></i>售罄</span></div>
+      <div class="tr"><span class="code">C650</span><span class="time">22:05 → 22:29</span><span></span><span class="status warn"><i></i>放票 · 14 张</span></div>
+    </div>
+    <div class="station">
+      <h3>成都西站<small>WEST</small></h3>
+      <div class="tr"><span class="code">C569</span><span class="time">14:37 → 14:54</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr"><span class="code">C575</span><span class="time">15:56 → 16:12</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr"><span class="code">C577</span><span class="time">16:22 → 16:39</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr"><span class="code">C581</span><span class="time">18:41 → 19:02</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr"><span class="code">C583</span><span class="time">19:14 → 19:30</span><span></span><span class="status warn"><i></i>放票 · 17 张</span></div>
+    </div>
+  </div>
+  <p class="hint">12-23 复核：<b>C583（19:14）、C650（22:05）重新放票</b>，「看灯 + 火车」可行——锦里接 C583、双子塔接 C650；C518 成都东 12:11 已售罄。东门市井（方案 A）看灯仍以 302 路最稳，约 20:39 到唐人街（¥10/人，万盛末班 21:15）。<b>1 月 2 日（周六）全部车次有票，见<a href="day2.html">页面二</a>。</b></p>
+</section>
+
+<!-- 04 -->
+<section id="s4">
+  <div class="head"><span class="no">04</span><h2>地点速查</h2><span class="sub">点「高德」直接导航</span></div>
+  <div class="places">
+    <div class="place"><span class="idx">P1</span><div><b>天府广场</b> <span class="addr">人民南路一段 86 号</span></div><a href="https://uri.amap.com/marker?position=104.065861,30.657401&name=%E5%A4%A9%E5%BA%9C%E5%B9%BF%E5%9C%BA&callnative=1" target="_blank" rel="noopener">高德 ↗</a></div>
+    <div class="place"><span class="idx">P1</span><div><b>成都博物馆</b> <span class="addr">小河街 1 号</span></div><a href="https://uri.amap.com/marker?position=104.063749,30.657297&name=%E6%88%90%E9%83%BD%E5%8D%9A%E7%89%A9%E9%A6%86&callnative=1" target="_blank" rel="noopener">高德 ↗</a></div>
+    <div class="place"><span class="idx">P1</span><div><b>四川科技馆</b> <span class="addr">人民中路一段 16 号</span></div><a href="https://uri.amap.com/marker?position=104.06568,30.660257&name=%E5%9B%9B%E5%B7%9D%E7%A7%91%E6%8A%80%E9%A6%86&callnative=1" target="_blank" rel="noopener">高德 ↗</a></div>
+    <div class="place"><span class="idx">P1</span><div><b>四川美术馆</b> <span class="addr">人民西路 6 号 · 西侧 240m</span></div><a href="https://uri.amap.com/marker?position=104.061827,30.658687&name=%E5%9B%9B%E5%B7%9D%E7%BE%8E%E6%9C%AF%E9%A6%86&callnative=1" target="_blank" rel="noopener">高德 ↗</a></div>
+    <div class="place"><span class="idx">P2</span><div><b>成都 IFS · 爬墙熊猫</b> <span class="addr">红星路三段 1 号（IFS 7 楼平台，独立打卡点）</span></div><a href="https://uri.amap.com/marker?position=104.080816,30.655441&name=%E6%98%A5%E7%86%99%E8%B7%AFIFS%E7%88%AC%E5%A2%99%E5%A4%A7%E7%86%8A%E7%8C%AB%E6%89%93%E5%8D%A1%E7%82%B9&callnative=1" target="_blank" rel="noopener">高德 ↗</a></div>
+    <div class="place"><span class="idx">P2</span><div><b>烤匠 IFS 店</b> <span class="addr">IFS 7 楼 L707</span></div><a href="https://uri.amap.com/marker?position=104.080986,30.654697&name=%E7%83%A4%E5%8C%A0IFS&callnative=1" target="_blank" rel="noopener">高德 ↗</a></div>
+    <div class="place"><span class="idx">—</span><div><b>大慈寺</b> <span class="addr">太古里旁 · 免费</span></div><a href="https://uri.amap.com/marker?position=104.083791,30.654243&name=%E5%A4%A7%E6%85%88%E5%AF%BA&callnative=1" target="_blank" rel="noopener">高德 ↗</a></div>
+    <div class="place"><span class="idx">P3</span><div><b>东郊记忆</b> <span class="addr">建设南支路 1 号</span></div><a href="https://uri.amap.com/marker?position=104.122906,30.668697&name=%E4%B8%9C%E9%83%8A%E8%AE%B0%E5%BF%86&callnative=1" target="_blank" rel="noopener">高德 ↗</a></div>
+    <div class="place"><span class="idx">P4</span><div><b>坝坝老火锅（崔家店）</b> <span class="addr">崔家店横一街 1 号</span></div><a href="https://uri.amap.com/marker?position=104.127192,30.661458&name=%E5%9D%9D%E5%9D%9D%E8%80%81%E7%81%AB%E9%94%85&callnative=1" target="_blank" rel="noopener">高德 ↗</a></div>
+    <div class="place"><span class="idx">P5</span><div><b>东门市井</b> <span class="addr">菱窠西路 9 号</span></div><a href="https://uri.amap.com/marker?position=104.125115,30.617677&name=%E4%B8%9C%E9%97%A8%E5%B8%82%E4%BA%95&callnative=1" target="_blank" rel="noopener">高德 ↗</a></div>
+    <div class="place"><span class="idx">P5</span><div><b>金融城双子塔</b> <span class="addr">交子大道（夜景打卡点，隔街看双塔）</span></div><a href="https://uri.amap.com/marker?position=104.060512,30.582369&name=%E5%8F%8C%E5%AD%90%E5%A1%94%E5%A4%9C%E6%99%AF%E6%89%93%E5%8D%A1%E7%82%B9&callnative=1" target="_blank" rel="noopener">高德 ↗</a></div>
+    <div class="place"><span class="idx">P5</span><div><b>锦里古街</b> <span class="addr">武侯祠大街 231 号附 1 号</span></div><a href="https://uri.amap.com/marker?position=104.049828,30.645994&name=%E9%94%A6%E9%87%8C%E5%8F%A4%E8%A1%97&callnative=1" target="_blank" rel="noopener">高德 ↗</a></div>
+    <div class="place"><span class="idx">P6</span><div><b>成都东站</b> <span class="addr">邛崃山路 333 号 · 西进站口</span></div><a href="https://uri.amap.com/marker?position=104.140947,30.628779&name=%E6%88%90%E9%83%BD%E4%B8%9C%E7%AB%99&callnative=1" target="_blank" rel="noopener">高德 ↗</a></div>
+    <div class="place"><span class="idx">P6</span><div><b>成都南站</b> <span class="addr">天府大道北段 · 南进站口</span></div><a href="https://uri.amap.com/marker?position=104.068540,30.605610&name=%E6%88%90%E9%83%BD%E5%8D%97%E7%AB%99&callnative=1" target="_blank" rel="noopener">高德 ↗</a></div>
+    <div class="place"><span class="idx">P6</span><div><b>成都西站</b> <span class="addr">青羊区 · 西站地铁站旁</span></div><a href="https://uri.amap.com/marker?position=103.979102,30.685329&name=%E6%88%90%E9%83%BD%E8%A5%BF%E7%AB%99&callnative=1" target="_blank" rel="noopener">高德 ↗</a></div>
+  </div>
+  <p class="hint">括号里是实际位置或入口说明。高德点位是「点」不是「门」，差几十米属正常；到商场类地点直接按括号里的楼层/入口走。</p>
+</section>
+
+<!-- 05 -->
+<section id="s5">
+  <div class="head"><span class="no">05</span><h2>7–8 人怎么走</h2><span class="sub">整队行动</span></div>
+  <div class="todo">
+    <div class="item">
+      <div class="n"><em>1</em><b>车</b></div>
+      <div>
+        <h3>两段打车，一次叫 2 辆</h3>
+        <p>一车最多坐 4 名乘客，7–8 人必须分 2 辆。东郊记忆→崔家店（1.6km）、火锅→东门市井（6.8km）都按 2 车走，上车前清点一次、约同一个下车点；地铁反而更省心，能坐地铁的路段就一起进同一节车厢。</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="n"><em>2</em><b>桌</b></div>
+      <div>
+        <h3>火锅提前订大桌</h3>
+        <p>7–8 人一张小桌坐不下，至少提前一天电话订大桌或两桌；元旦 17:00 前后是饭点，15:45 离开东郊记忆时就打电话让店里留位，等位超过 15 分钟就考虑隔壁店，别把 17:00 的出发拖掉。</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="n"><em>3</em><b>号</b></div>
+      <div>
+        <h3>烤匠先取号，别死等</h3>
+        <p>午市 12:20 到 IFS 7 楼，7–8 人尽量拆 2 桌或提前线上取号；排队超过 20 分钟就换楼下其他店，13:20 的地铁是硬时限。</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="n"><em>4</em><b>人</b></div>
+      <div>
+        <h3>指定一个收尾的，每段点人数</h3>
+        <p>8 个人最容易在地铁口、园区里走散。出发前定一个人负责收尾，每次上车、进门、离开都数一遍；群里随时发定位，走散的直接去下一站等，不要全队原地找。</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="n"><em>5</em><b>队</b></div>
+      <div>
+        <h3>P5 别分头，整队走 A 看灯</h3>
+        <p>三个选项原本是给单人/小队的：7–8 人一旦分头去双子塔、锦里，回程方式不同、人数也不好清点。建议整队走 A，一起在东门市井等 18:20 亮灯，再一起回。</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="n"><em>6</em><b>末</b></div>
+      <div>
+        <h3>302 路：一起上，别掐末班</h3>
+        <p>18:30 从东门市井出发，19:50 左右到万盛换 302 路；万盛末班 21:15，赶不上就只能打车（约 20km）。7–8 人尽量上同一辆，挤不上就等下一班（间隔 20–30 分钟）；实在不行叫 2 辆网约车直接回崇州。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section id="s6">
+  <div class="head"><span class="no">06</span><h2>花费</h2><span class="sub">人均估算</span></div>
+  <table class="ledger">
+    <tr><td>烤匠 · IFS 7 楼</td><td>47.4</td></tr>
+    <tr><td>坝坝老火锅</td><td>45.22</td></tr>
+    <tr><td>成都博物馆 / 大慈寺 / 东郊记忆 / 东门市井</td><td>免费</td></tr>
+    <tr><td>市区地铁（白天）</td><td>约 8</td></tr>
+    <tr><td>回程 地铁 7/4 号线 + 崇州 302 路</td><td>10</td></tr>
+    <tr><td>打车两段（7–8 人需 2 车，共约 8km）</td><td>25–35 × 2 车</td></tr>
+    <tr><td>若改坐 C1636 高铁（替代 302 回程）</td><td>以 12306 为准</td></tr>
+    <tr class="total"><td>合计（走 302 回，打车按 8 人分摊）</td><td>约 ¥115–125</td></tr>
+  </table>
+</section>
+
+<footer>
+  <b>数据来源</b>　车次与余票：12306 官方接口，2026-12-18 首查、12-19 复核、12-23 21:40 再核（2027-01-01：C583 放票 17 张、C650 放票 14 张、C518 成都东 12:11 售罄）。交通用时：高德地图路径规划实算，平日路况，元旦请每段多留 10–15 分钟。场馆开放与预约：各馆官方公告；博物馆周五 9:00–20:30，科技馆 12/29 17:00 放票。日落：天文计算（30.657°N, 104.066°E）约 18:12，亮灯 18:20 后（以景区当日为准）。回程 302 路：万盛站末班 21:15、崇州侧 20:00 收车，间隔 20–30 分钟；东门市井 7/4 号线、双子塔 18 号线均约 2h07–2h10，为高德规划实测，元旦班次以公交当日公告为准。<br>
+  7–8 人规则：12306 单笔订单最多 5 人；打车按每车 4 名乘客计。余票随时变化，请以 12306 购票页为准。
+</footer>
+
+</div>
+</body>
+</html>
