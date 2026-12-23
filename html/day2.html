@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>元旦 · 1月2日车票 — 2027.01.02</title>
+<style>
+:root{
+  --paper:#f6f2e8; --ink:#1b1a17; --soft:#6d675c; --faint:#9a9384;
+  --rule:#d9d1bf; --accent:#a83a28; --accent-soft:#c25a45;
+  --ok:#3f6b4f; --warn:#b06a1c; --dead:#9a9384;
+  --mono:"SF Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#171512;--ink:#ece7db;--soft:#a8a193;--faint:#7a7365;--rule:#342f27;
+    --accent:#e0654d;--accent-soft:#c4553f;--ok:#7fae92;--warn:#d89a4a;--dead:#6f685b;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:15px;line-height:1.65;letter-spacing:.01em;
+  -webkit-font-smoothing:antialiased;
+}
+.page{max-width:780px;margin:0 auto;padding:0 22px 96px}
+::selection{background:var(--accent);color:var(--paper)}
+
+/* ---------- 页面导航 ---------- */
+.pagenav{display:flex;gap:0;border-bottom:1px solid var(--rule);margin:0 0 4px}
+.pagenav a{
+  display:flex;align-items:baseline;gap:8px;padding:14px 20px 12px 0;margin-right:22px;
+  font-size:13px;font-weight:600;color:var(--soft);text-decoration:none;
+  border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s;
+}
+.pagenav a small{font-family:var(--mono);font-size:10px;font-weight:400;color:var(--faint)}
+.pagenav a:hover{color:var(--ink)}
+.pagenav a.cur{color:var(--accent);border-bottom-color:var(--accent)}
+.pagenav a.cur small{color:var(--accent-soft)}
+
+/* ---------- 版头 ---------- */
+header{padding:44px 0 0}
+.kicker{
+  display:flex;align-items:baseline;gap:10px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--soft);
+}
+.kicker .rule{flex:1;height:1px;background:var(--rule);align-self:center}
+.cover{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-top:14px}
+h1{
+  margin:0;font-family:var(--serif);font-weight:900;line-height:1.02;
+  font-size:clamp(44px,10.5vw,82px);letter-spacing:-.01em;
+}
+h1 em{font-style:normal;color:var(--accent)}
+.bigdate{
+  font-family:var(--mono);font-weight:700;line-height:.9;
+  font-size:clamp(38px,8.5vw,68px);color:var(--rule);text-align:right;
+  user-select:none;letter-spacing:-.04em;
+}
+.bigdate small{display:block;font-size:11px;letter-spacing:.2em;color:var(--faint);margin-top:6px;font-weight:500}
+.deck{margin:16px 0 0;font-size:15px;color:var(--soft);max-width:38em}
+.deck b{color:var(--ink);font-weight:600}
+
+/* 路线带 */
+.route{margin:26px 0 0;display:flex;gap:0;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.route .stop{
+  flex:1 1 0;min-width:96px;position:relative;padding:14px 8px 0 0;
+}
+.route .stop::before{
+  content:"";position:absolute;top:6px;left:0;right:0;height:1px;background:var(--rule);
+}
+.route .stop:last-child::before{right:0}
+.route .stop i{
+  position:absolute;top:1px;left:0;width:11px;height:11px;border-radius:50%;
+  background:var(--paper);border:2px solid var(--accent);
+}
+.route .stop:last-child i{background:var(--accent)}
+.route .stop span{font-family:var(--mono);font-size:10px;color:var(--faint);display:block;margin-bottom:1px}
+.route .stop b{font-size:12.5px;font-weight:600;display:block;line-height:1.3}
+
+/* 基础要素 */
+.meta{
+  display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:24px;padding:12px 0;
+  border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);
+  font-family:var(--mono);font-size:11px;color:var(--soft);
+}
+.meta b{color:var(--ink);font-weight:600}
+.meta span::before{content:"／ ";color:var(--faint)}
+
+section{margin-top:56px}
+.head{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+.head .no{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.1em}
+.head h2{margin:0;font-family:var(--serif);font-size:23px;font-weight:800;letter-spacing:.01em}
+.head .sub{font-size:12px;color:var(--faint);margin-left:auto;text-align:right;font-family:var(--mono)}
+.head::after{content:"";display:none}
+
+/* 01 必办 */
+.todo{display:grid;gap:0;border-top:1px solid var(--rule)}
+.todo .item{
+  display:grid;grid-template-columns:46px 1fr;gap:0 14px;padding:16px 0;
+  border-bottom:1px solid var(--rule);
+}
+.todo .n{font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:3px}
+.todo .n em{font-style:normal;font-family:var(--mono);font-size:22px;line-height:1;display:block;font-weight:700}
+.todo .n b{font-size:11px;display:block;font-weight:500;color:var(--soft);margin-top:2px;letter-spacing:.1em}
+.todo h3{margin:0;font-size:15px;font-weight:700;letter-spacing:.01em}
+.todo p{margin:3px 0 0;font-size:12.5px;color:var(--soft)}
+.todo .due{
+  display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;
+  color:var(--paper);background:var(--accent);padding:2px 7px;margin-left:8px;
+  vertical-align:2px;border-radius:2px;
+}
+.todo .due.soft{background:transparent;color:var(--accent);border:1px solid var(--accent);}
+
+/* 冲突带 */
+.conflict{margin:6px 0 0}
+.conflict .bar{display:flex;height:40px;border-radius:1px;overflow:hidden;position:relative}
+.conflict .bar span{display:flex;align-items:center;justify-content:center;font-size:10px;font-family:var(--mono);letter-spacing:.08em}
+.c-day{flex:0 0 62%;background:#efe3b4}
+.c-dusk{flex:0 0 8%;background:#e9b077;color:#5a3510}
+.c-night{flex:0 0 30%;background:#3c4a66;color:#cfd6e4}
+@media (prefers-color-scheme:dark){.c-day{background:#3b3421;color:#cdc08e}.c-dusk{background:#553c22;color:#e6b486}.c-night{background:#1d2537;color:#8b99b5}}
+.conflict .scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--faint);margin-top:5px}
+.conflict .note{margin:14px 0 0;font-size:13.5px;line-height:1.75;border-left:2px solid var(--accent);padding-left:14px;color:var(--soft)}
+.conflict .note b{color:var(--ink)}
+
+/* 02 方案切换（纯 CSS） */
+.plans{position:relative}
+.plans input{position:absolute;opacity:0;pointer-events:none}
+.tabbar{display:flex;gap:0;border-bottom:1px solid var(--rule)}
+.tabbar label{
+  padding:10px 16px 9px 0;margin-right:22px;cursor:pointer;font-size:13px;color:var(--soft);
+  border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s;
+  font-weight:600;letter-spacing:.02em;
+}
+.tabbar label small{display:block;font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.05em;color:var(--faint)}
+.tabbar label:hover{color:var(--ink)}
+#pa:checked~.tabbar label[for=pa],
+#pb:checked~.tabbar label[for=pb],
+#pc:checked~.tabbar label[for=pc]{color:var(--accent);border-bottom-color:var(--accent)}
+#pa:checked~.tabbar label[for=pa] small,
+#pb:checked~.tabbar label[for=pb] small,
+#pc:checked~.tabbar label[for=pc] small{color:var(--accent-soft)}
+.plan{display:none;padding-top:26px}
+#pa:checked~.plan-a,
+#pb:checked~.plan-b,
+#pc:checked~.plan-c{display:block}
+.plan .verdict{font-size:13px;color:var(--soft);margin:0 0 22px;max-width:44em}
+.plan .verdict b{color:var(--accent);font-weight:600}
+.plan .caution{
+  margin:-10px 0 24px;padding:11px 14px;border-left:2px solid var(--warn);
+  background:rgba(176,106,28,.08);font-size:12.5px;line-height:1.75;color:var(--soft);
+}
+.plan .caution b{color:var(--ink);font-weight:650}
+
+/* 竖向时间线 */
+.tl{display:grid;grid-template-columns:74px 20px 1fr;column-gap:0;row-gap:0;margin:0}
+.tl .t{font-family:var(--mono);font-size:12px;text-align:right;padding:0 10px 22px 0;color:var(--soft);font-variant-numeric:tabular-nums;padding-top:2px}
+.tl .m{position:relative}
+.tl .m::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:1px;background:var(--rule)}
+.tl .m:last-of-type::before{display:none}
+.tl .m::after{
+  content:"";position:absolute;left:2px;top:6px;width:9px;height:9px;border-radius:50%;
+  background:var(--paper);border:2px solid var(--soft);
+}
+.tl .m.key::after{border-color:var(--accent);background:var(--accent)}
+.tl .m.train::after{border-color:var(--ok);background:var(--ok)}
+.tl .m.warn::after{border-color:var(--warn);background:var(--warn)}
+.tl .m.transit ~ .t{color:var(--faint)}
+.tl .m.transit ~ .c h4{font-weight:500;color:var(--soft);font-size:13.5px}
+.tl .c{padding:0 0 22px 0}
+.tl .c h4{margin:0;font-size:14.5px;font-weight:650;line-height:1.45}
+.tl .c .d{font-size:12.5px;color:var(--faint);margin-top:2px}
+.tl .c .len{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-left:8px;letter-spacing:.02em}
+.tl .c .nav{
+  display:inline-block;margin-left:8px;font-family:var(--mono);font-size:10.5px;
+  color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;
+}
+.tl .c .nav:hover{border-bottom-color:var(--accent)}
+.tl .m.train ~ .c h4{color:var(--ok)}
+
+/* 03 车次 */
+.sched{border-top:1px solid var(--ink)}
+.station{padding:16px 0 8px;border-bottom:1px solid var(--rule)}
+.station h3{margin:0 0 10px;font-size:14px;font-weight:700;display:flex;align-items:baseline;gap:10px}
+.station h3 small{font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.08em;font-weight:400}
+.tr{display:grid;grid-template-columns:5.4em 7.4em 1fr auto;align-items:baseline;column-gap:10px;
+  padding:6px 0;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tr .code{font-family:var(--mono);font-weight:600;font-size:12.5px}
+.tr .time{font-family:var(--mono);font-size:12.5px;color:var(--soft);white-space:nowrap}
+.tr .status{font-size:11.5px;display:flex;align-items:center;gap:5px;justify-content:flex-end}
+.tr .status i{width:6px;height:6px;border-radius:50%;display:inline-block}
+.tr .status.ok i{background:var(--ok)} .tr .status.ok{color:var(--ok)}
+.tr .status.warn i{background:var(--warn)} .tr .status.warn{color:var(--warn)}
+.tr .status.dead{color:var(--dead)} .tr .status.dead i{background:var(--rule)}
+.tr .status.best{color:var(--accent);font-weight:700}
+.tr .status.best i{background:var(--accent)}
+.tr.dead .code,.tr.dead .time{color:var(--dead);text-decoration:line-through;text-decoration-thickness:1px}
+
+/* 04 地点 */
+.hint{margin:14px 0 0;font-size:12px;color:var(--faint);line-height:1.75}
+.place{display:flex;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:13.5px}
+.place .idx{font-family:var(--mono);font-size:10.5px;color:var(--faint);width:22px;flex:none}
+.place b{font-weight:600}
+.place .addr{color:var(--faint);font-size:12px}
+.place a{margin-left:auto;flex:none;font-family:var(--mono);font-size:11px;color:var(--accent);text-decoration:none}
+.place a:hover{text-decoration:underline}
+
+.hint{margin:14px 0 0;font-size:12px;color:var(--faint);line-height:1.75}
+
+/* 06 费用 */
+.ledger{width:100%;border-collapse:collapse;font-size:13.5px}
+.ledger td{padding:9px 0;border-bottom:1px solid var(--rule)}
+.ledger td:last-child{text-align:right;font-family:var(--mono);font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ledger tr.total td{border-bottom:none;border-top:1px solid var(--ink);font-weight:700;padding-top:11px}
+
+footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--rule);font-size:11.5px;color:var(--faint);line-height:1.9}
+footer b{color:var(--soft);font-weight:600}
+
+@media (max-width:520px){
+  .page{padding-left:18px;padding-right:18px}
+  .pagenav a{padding:12px 12px 10px 0;margin-right:12px;font-size:12px;white-space:nowrap}
+  .pagenav a small{display:none}
+  .cover{flex-direction:column;align-items:flex-start;gap:10px}
+  .bigdate{text-align:left;font-size:34px}
+  .bigdate small{display:inline;margin-left:8px}
+  .route{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px;overflow:visible;padding-bottom:0}
+  .route .stop{padding:0 0 0 16px;min-width:0}
+  .route .stop::before{display:none}
+  .route .stop i{top:5px;left:0;width:9px;height:9px}
+  .route .stop b{font-size:12px;white-space:normal}
+  .tl{grid-template-columns:58px 16px 1fr}
+  .tl .t{font-size:11px;padding-right:8px}
+  .tl .m::before{left:5px}.tl .m::after{left:1px}
+  .tr{grid-template-columns:4.8em 7em 1fr auto;column-gap:6px;font-size:12px}
+  .head .sub{display:none}
+}
+@media print{
+  body{background:#fff;color:#000}
+  .plans input{display:none}
+  .plan{display:block!important;page-break-after:always}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav class="pagenav" aria-label="页面切换">
+  <a href="index.html?sharecode=BQY5SCNJRM">1月1日 · 当天安排<small>周五</small></a>
+  <a href="day2.html?sharecode=BQY5SCNJRM" class="cur">1月2日 · 车票信息<small>周六</small></a>
+</nav>
+
+<header>
+  <div class="kicker"><span>CHENGDU · DAY TWO</span><span class="rule"></span><span>2027 · 01 · 02 · SAT</span></div>
+  <div class="cover">
+    <h1>次日，<br>车票<em>全都有</em></h1>
+    <div class="bigdate">01.02<small>周六</small></div>
+  </div>
+  <p class="deck">1 月 2 日是周六，成都 → 崇州 <b>全部 26 趟在售车次都有票</b>，没有抢票压力；和 1/1 相比，<b>晚班 C583 / C646 / C650 全部回归</b>，看灯后坐火车回完全来得及。</p>
+
+  <div class="meta">
+    <span>查询 <b>12-23 21:40</b></span>
+    <span>成都→崇州 <b>26 趟全有票</b></span>
+    <span>日落 <b>18:13</b></span>
+    <span>同行 <b>7–8 人</b></span>
+  </div>
+</header>
+
+<!-- 01 -->
+<section id="d1">
+  <div class="head"><span class="no">01</span><h2>和 1/1 有什么不同</h2><span class="sub">两天对比</span></div>
+  <div class="todo">
+    <div class="item">
+      <div class="n"><em>1</em><b>票</b></div>
+      <div>
+        <h3>1/2 不用抢，1/1 才要抢<span class="due soft">关键区别</span></h3>
+        <p>1/1（周五）是出行高峰，C518 成都东 12:11 已售罄、C636 仅剩 13 张，C583 / C650 刚放票；<b>1/2（周六）26 趟在售车全部有票</b>，7–8 人能整队买同一班，不用拆单、不用候补。</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="n"><em>2</em><b>灯</b></div>
+      <div>
+        <h3>看灯后坐火车，1/2 更从容</h3>
+        <p>1/2 日落约 <b>18:13</b>、亮灯 18:20 后。看完灯可坐 <b>C583 成都西 19:14 → 19:30</b>（锦里过去约 21 分钟车程），或 <b>C650 成都南 22:05 → 22:29</b>（双子塔过去 13 分钟），甚至 <b>C646 成都南 20:15 → 20:39</b> 也有票——选择比 1/1 多得多。</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="n"><em>3</em><b>约</b></div>
+      <div>
+        <h3>若 1/2 也逛馆，照样要预约</h3>
+        <p>成都博物馆周六开放 <b>9:00–20:30</b>（以官方公告为准），提前 14 天、每晚 19:00 放票、限流 2 万人；科技馆 12/29 17:00 放票、仅 8000 张。一个账号通常最多约 5 人，7–8 人备 2 个账号，提前存好 8 个身份证号。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section id="d2">
+  <div class="head"><span class="no">02</span><h2>1/2 全车次时刻表</h2><span class="sub">12306 实查 · 12-23 21:40</span></div>
+  <div class="sched">
+    <div class="station">
+      <h3>成都东站<small>EAST · 8 趟</small></h3>
+      <div class="tr"><span class="code">C506</span><span class="time">07:14 → 07:51</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr"><span class="code">C508</span><span class="time">08:45 → 09:15</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr"><span class="code">C514</span><span class="time">10:08 → 10:38</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr"><span class="code">C516</span><span class="time">10:51 → 11:21</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr"><span class="code">C518</span><span class="time">12:11 → 12:46</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr"><span class="code">C1730</span><span class="time">13:26 → 13:56</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr"><span class="code">C526</span><span class="time">14:33 → 15:08</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr best"><span class="code">C1636</span><span class="time">18:44 → 19:19</span><span></span><span class="status best"><i></i>有票 · 东站最晚</span></div>
+    </div>
+    <div class="station">
+      <h3>成都南站<small>SOUTH · 9 趟</small></h3>
+      <div class="tr"><span class="code">C506</span><span class="time">07:28 → 07:51</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr"><span class="code">C598</span><span class="time">07:55 → 08:18</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr"><span class="code">C608</span><span class="time">09:16 → 09:44</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr"><span class="code">C620</span><span class="time">12:14 → 12:37</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr"><span class="code">C518</span><span class="time">12:23 → 12:46</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr"><span class="code">C622</span><span class="time">12:47 → 13:10</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr"><span class="code">C636</span><span class="time">17:30 → 17:53</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr"><span class="code">C646</span><span class="time">20:15 → 20:39</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr"><span class="code">C650</span><span class="time">22:05 → 22:29</span><span></span><span class="status ok"><i></i>有票 · 最晚班</span></div>
+    </div>
+    <div class="station">
+      <h3>成都西站<small>WEST · 9 趟</small></h3>
+      <div class="tr"><span class="code">C559</span><span class="time">11:15 → 11:36</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr"><span class="code">C563</span><span class="time">12:37 → 12:58</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr"><span class="code">C565</span><span class="time">13:12 → 13:28</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr"><span class="code">C567</span><span class="time">14:09 → 14:25</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr"><span class="code">C569</span><span class="time">14:37 → 14:54</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr"><span class="code">C575</span><span class="time">15:56 → 16:12</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr"><span class="code">C577</span><span class="time">16:22 → 16:39</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr"><span class="code">C581</span><span class="time">18:41 → 19:02</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr"><span class="code">C583</span><span class="time">19:14 → 19:30</span><span></span><span class="status ok"><i></i>有票 · 看灯首选</span></div>
+    </div>
+  </div>
+  <p class="hint">以上为 12-23 21:40 实查余票，均为二等座。部分车次在成都东 / 南 / 西多站停靠，按实际上车站选择即可。余票随时变化，请以 12306 购票页为准。</p>
+</section>
+
+<!-- 03 -->
+<section id="d3">
+  <div class="head"><span class="no">03</span><h2>1/2 返程怎么选</h2><span class="sub">7–8 人整队</span></div>
+  <div class="todo">
+    <div class="item">
+      <div class="n"><em>1</em><b>灯</b></div>
+      <div>
+        <h3>想看灯坐火车：C583 或 C650</h3>
+        <p>18:20 亮灯后动身——锦里打车约 21 分钟到成都西站，赶 <b>C583 19:14 → 19:30</b>；双子塔打车 13 分钟到成都南站，赶 <b>C646 20:15</b> 或 <b>C650 22:05</b>。7–8 人不用拆单，一单买 5 人、另一单 3 人，选同一班次即可。</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="n"><em>2</em><b>快</b></div>
+      <div>
+        <h3>不想看灯、早点回：C1636 / C581</h3>
+        <p><b>C1636 成都东 18:44 → 19:19</b>（35 分钟）、<b>C581 成都西 18:41 → 19:02</b>（21 分钟），1/2 都有票。东门市井到成都东打车仅 8 分钟，17:57 出发赶 C1636 很轻松。</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="n"><em>3</em><b>稳</b></div>
+      <div>
+        <h3>预算优先：地铁 + 302 路</h3>
+        <p>东门市井 18:30 走 7/4 号线 + 302 路，约 20:39 到崇州唐人街，¥10/人（万盛站末班 21:15）。1/2 火车票充裕，通常没必要绕这一趟，作为兜底即可。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b>数据来源</b>　车次与余票：12306 官方接口，2026-12-23 21:40 实查（2027-01-02，成都 → 崇州在售 26 趟、全部有票）。日落：天文计算（30.657°N, 104.066°E）约 18:13，亮灯 18:20 后（以景区当日为准）。场馆开放与预约：各馆官方公告，以当日公告为准。<br>
+  7–8 人规则：12306 单笔订单最多 5 人。余票随时变化，请以 12306 购票页为准。往返安排见<a href="index.html?sharecode=BQY5SCNJRM">页面一 · 1月1日</a>。
+</footer>
+
+</div>
+</body>
+</html>

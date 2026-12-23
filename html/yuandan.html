@@ -27,6 +27,18 @@ body{
 .page{max-width:780px;margin:0 auto;padding:0 22px 96px}
 ::selection{background:var(--accent);color:var(--paper)}
 
+/* ---------- 页面导航 ---------- */
+.pagenav{display:flex;gap:0;border-bottom:1px solid var(--rule);margin:0 0 4px}
+.pagenav a{
+  display:flex;align-items:baseline;gap:8px;padding:14px 20px 12px 0;margin-right:22px;
+  font-size:13px;font-weight:600;color:var(--soft);text-decoration:none;
+  border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s;
+}
+.pagenav a small{font-family:var(--mono);font-size:10px;font-weight:400;color:var(--faint)}
+.pagenav a:hover{color:var(--ink)}
+.pagenav a.cur{color:var(--accent);border-bottom-color:var(--accent)}
+.pagenav a.cur small{color:var(--accent-soft)}
+
 /* ---------- 版头 ---------- */
 header{padding:44px 0 0}
 .kicker{
@@ -208,6 +220,8 @@ footer b{color:var(--soft);font-weight:600}
 
 @media (max-width:520px){
   .page{padding-left:18px;padding-right:18px}
+  .pagenav a{padding:12px 12px 10px 0;margin-right:12px;font-size:12px;white-space:nowrap}
+  .pagenav a small{display:none}
   .cover{flex-direction:column;align-items:flex-start;gap:10px}
   .bigdate{text-align:left;font-size:34px}
   .bigdate small{display:inline;margin-left:8px}
@@ -231,6 +245,11 @@ footer b{color:var(--soft);font-weight:600}
 </head>
 <body>
 <div class="page">
+
+<nav class="pagenav" aria-label="页面切换">
+  <a href="index.html?sharecode=BQY5SCNJRM" class="cur">1月1日 · 当天安排<small>周五</small></a>
+  <a href="day2.html?sharecode=BQY5SCNJRM">1月2日 · 车票信息<small>周六</small></a>
+</nav>
 
 <header>
   <div class="kicker"><span>CHENGDU · ONE DAY</span><span class="rule"></span><span>2027 · 01 · 01 · FRI</span></div>
@@ -264,8 +283,8 @@ footer b{color:var(--soft);font-weight:600}
     <div class="item">
       <div class="n"><em>1</em><b>票</b></div>
       <div>
-        <h3>回程二选一：抢 C1636，或直接走 302 路<span class="due">立刻</span></h3>
-        <p><b>① 快，但看不到灯：</b>抢 <b>C1636 成都东 18:44 → 崇州 19:19</b>（有票的最晚一班）；备选 C581 成都西 18:41、C636 成都南 17:30（仅剩 13 张）。更晚的 C583 / C646 / C650 已售罄（12-19 12:50 复核）。<br><b>② 能看灯，但慢：</b>不用抢票。东门市井（18:30 走 7/4 号线）或双子塔（18:30 走 18 号线）都能接 302 路，约 <b>20:30–20:40</b> 到唐人街，¥10/人（302 万盛站末班 21:15）。<br><b>中午班次提醒：</b>1/1 中午回崇州的是 <b>C518</b>（成都东 12:11 / 成都南 12:23 → 12:46）、<b>C620</b>（成都南 12:14 → 12:37），没有 C3354 这个号；看到「购票成功 C3354」先核对订单日期。<br><b>7–8 人注意：</b>若走 ①，12306 一单最多 5 人，要拆成 5+3 两单、两人同时抢同一车次；C636 只剩 13 张，8 张别赌。</p>
+        <h3>回程：晚班放票了，先看这一条<span class="due">立刻</span></h3>
+        <p><b>① 快、不看灯：</b><b>C1636 成都东 18:44 → 崇州 19:19</b>（东站最晚有票）；备选 C581 成都西 18:41、C636 成都南 17:30（13 张）。<br><b>② 看灯 + 坐火车，现在成立：</b>12-23 晚 <b>C583 成都西 19:14 → 19:30（17 张）</b>、<b>C650 成都南 22:05 → 22:29（14 张）</b>重新放票，此前售罄。锦里 18:30 打车到成都西赶 C583；双子塔打车到成都南赶 C650。<br><b>③ 最稳、最省：</b>东门市井 18:30 走 7/4 号线 + 302 路，约 20:39 到唐人街，¥10/人（万盛末班 21:15）。<br><b>中午班次：</b>C518 成都东 12:11 已售罄、成都南 12:23 仅剩 1 张；C620 成都南 12:14 有票。没有 C3354 这个号。<br><b>7–8 人注意：</b>12306 一单最多 5 人，拆成 5+3 两单同时抢同一车次。</p>
       </div>
     </div>
     <div class="item">
@@ -289,7 +308,7 @@ footer b{color:var(--soft);font-weight:600}
       <span class="c-day">白 天</span><span class="c-dusk">黄昏</span><span class="c-night">天 黑 · 亮 灯</span>
     </div>
     <div class="scale"><span>15:00</span><span>16:00</span><span>17:00</span><span>18:00</span><span>19:00</span></div>
-    <p class="note">日落 <b>18:12</b>，亮灯在 <b>18:20</b> 之后；有票最晚班 <b>18:44</b> 发车，中间只剩二十多分钟还要过安检——<b>坐火车就看不到灯</b>。<br><b>想看成灯，就改走 302 路：</b>东门市井留到 18:30（7/4 号线），或双子塔 18:30 打车到锦城广场东走 18 号线，都约 <b>20:39</b> 到唐人街，接崇州 302 路（万盛站末班 21:15）。</p>
+    <p class="note">日落 <b>18:12</b>，亮灯 <b>18:20</b>。东站最晚的 C1636 是 18:44 发车，来不及；但 <b>C583 成都西 19:14（17 张）、C650 成都南 22:05（14 张）已重新放票</b>——<b>看灯 + 当天坐火车回，现在能两全</b>。<br><b>东门市井（方案 A）仍建议走 302 路：</b>18:30 离开，7/4 号线 + 302 路约 20:39 到唐人街；想看灯又想坐火车，可改走方案 C 锦里接 C583，或方案 B 双子塔接 C650（到崇州较晚）。</p>
   </div>
 </section>
 
@@ -309,7 +328,7 @@ footer b{color:var(--soft);font-weight:600}
     <!-- A -->
     <div class="plan plan-a">
       <p class="verdict"><b>推荐 · 看灯线。</b>上午天府广场、中午春熙路、下午到晚上全在城东一条线，不折返；火锅 70 分钟、东郊记忆 1.5 小时、东门市井留到 18:30，18:20 亮灯后走，地铁 7/4 号线 + 302 路约 20:40 到唐人街。</p>
-      <p class="caution"><b>两种收尾，自己选：</b>① 想看成灯 → 18:30 从东门市井走，地铁 + 302 路，约 20:40 到唐人街（2h10m、¥10/人，302 末班 21:15）；② 想快 → 17:57 走，C1636 18:44 发车、19:19 到崇州站（35 分钟），但那时灯还没亮。走 ② 就别在东门市井等灯，走 ① 就别买 C1636 的票。</p>
+      <p class="caution"><b>两种收尾，自己选：</b>① 想看成灯 → 18:30 从东门市井走，地铁 + 302 路，约 20:40 到唐人街（2h10m、¥10/人，302 末班 21:15）；② 想快 → 17:57 走，C1636 18:44 发车、19:19 到崇州站（35 分钟），但那时灯还没亮。走 ② 就别在东门市井等灯，走 ① 就别买 C1636 的票。<br><b>12-23 更新：</b>若想看灯又想坐火车，可改走<b>方案 C 锦里</b>——18:30 打车约 21 分钟到成都西站，赶 <b>C583 19:14 → 19:30</b>（17 张）；或<b>方案 B 双子塔</b>打车 13 分钟到成都南站，赶 <b>C650 22:05 → 22:29</b>（14 张，但到家较晚）。</p>
       <div class="tl">
         <div class="t">09:45</div><div class="m"></div><div class="c"><h4>天府广场集合</h4><div class="d">比 10:00 提前 15 分钟，给安检留缓冲</div></div>
         <div class="t">09:45</div><div class="m"></div><div class="c"><h4>步行到成都博物馆<span class="len">5′ · 459m</span></h4></div>
@@ -379,12 +398,12 @@ footer b{color:var(--soft);font-weight:600}
 
 <!-- 03 -->
 <section id="s3">
-  <div class="head"><span class="no">03</span><h2>回程车次</h2><span class="sub">12306 实查 · 12-19 12:50</span></div>
+  <div class="head"><span class="no">03</span><h2>回程车次</h2><span class="sub">12306 实查 · 12-23 21:40</span></div>
   <div class="sched">
     <div class="station">
       <h3>成都东站<small>EAST</small></h3>
       <div class="tr"><span class="code">C514</span><span class="time">10:08 → 10:38</span><span></span><span class="status ok"><i></i>有票</span></div>
-      <div class="tr"><span class="code">C518</span><span class="time">12:11 → 12:46</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr dead"><span class="code">C518</span><span class="time">12:11 → 12:46</span><span></span><span class="status dead"><i></i>售罄</span></div>
       <div class="tr"><span class="code">C1730</span><span class="time">13:26 → 13:56</span><span></span><span class="status ok"><i></i>有票</span></div>
       <div class="tr dead"><span class="code">C526</span><span class="time">14:33 → 15:08</span><span></span><span class="status dead"><i></i>售罄</span></div>
       <div class="tr"><span class="code">C1636</span><span class="time">18:44 → 19:19</span><span></span><span class="status best"><i></i>有票 · 最晚可买</span></div>
@@ -392,9 +411,10 @@ footer b{color:var(--soft);font-weight:600}
     <div class="station">
       <h3>成都南站<small>SOUTH</small></h3>
       <div class="tr"><span class="code">C620</span><span class="time">12:14 → 12:37</span><span></span><span class="status ok"><i></i>有票</span></div>
+      <div class="tr warn"><span class="code">C518</span><span class="time">12:23 → 12:46</span><span></span><span class="status warn"><i></i>仅剩 1 张</span></div>
       <div class="tr"><span class="code">C636</span><span class="time">17:30 → 17:53</span><span></span><span class="status warn"><i></i>仅剩 13 张</span></div>
       <div class="tr dead"><span class="code">C646</span><span class="time">20:15 → 20:39</span><span></span><span class="status dead"><i></i>售罄</span></div>
-      <div class="tr dead"><span class="code">C650</span><span class="time">22:05 → 22:29</span><span></span><span class="status dead"><i></i>售罄</span></div>
+      <div class="tr"><span class="code">C650</span><span class="time">22:05 → 22:29</span><span></span><span class="status warn"><i></i>放票 · 14 张</span></div>
     </div>
     <div class="station">
       <h3>成都西站<small>WEST</small></h3>
@@ -402,10 +422,10 @@ footer b{color:var(--soft);font-weight:600}
       <div class="tr"><span class="code">C575</span><span class="time">15:56 → 16:12</span><span></span><span class="status ok"><i></i>有票</span></div>
       <div class="tr"><span class="code">C577</span><span class="time">16:22 → 16:39</span><span></span><span class="status ok"><i></i>有票</span></div>
       <div class="tr"><span class="code">C581</span><span class="time">18:41 → 19:02</span><span></span><span class="status ok"><i></i>有票</span></div>
-      <div class="tr dead"><span class="code">C583</span><span class="time">19:14 → 19:30</span><span></span><span class="status dead"><i></i>售罄</span></div>
+      <div class="tr"><span class="code">C583</span><span class="time">19:14 → 19:30</span><span></span><span class="status warn"><i></i>放票 · 17 张</span></div>
     </div>
   </div>
-  <p class="hint">不看灯、只想快：抢 <b>C1636 成都东 18:44 → 崇州 19:19</b>。想看成灯：不坐火车——东门市井 18:30 走 7/4 号线，或双子塔 18:30 打车到锦城广场东走 18 号线，两条都约 20:39 到唐人街，接崇州 302 路，¥10/人，万盛站末班 21:15。中午回程是 C518 / C620，没有 C3354。</p>
+  <p class="hint">12-23 复核：<b>C583（19:14）、C650（22:05）重新放票</b>，「看灯 + 火车」可行——锦里接 C583、双子塔接 C650；C518 成都东 12:11 已售罄。东门市井（方案 A）看灯仍以 302 路最稳，约 20:39 到唐人街（¥10/人，万盛末班 21:15）。<b>1 月 2 日（周六）全部车次有票，见<a href="day2.html?sharecode=BQY5SCNJRM">页面二</a>。</b></p>
 </section>
 
 <!-- 04 -->
@@ -496,7 +516,7 @@ footer b{color:var(--soft);font-weight:600}
 </section>
 
 <footer>
-  <b>数据来源</b>　车次与余票：12306 官方接口，2026-12-18 首查、12-19 12:50 复核（2027-01-01；C636 由 11 张增至 13 张，其余不变）。交通用时：高德地图路径规划实算，平日路况，元旦请每段多留 10–15 分钟。场馆开放与预约：各馆官方公告；博物馆周五 9:00–20:30，科技馆 12/29 17:00 放票。日落：天文计算（30.657°N, 104.066°E）约 18:12，亮灯 18:20 后（以景区当日为准）。回程 302 路：万盛站末班 21:15、崇州侧 20:00 收车，间隔 20–30 分钟；东门市井 7/4 号线、双子塔 18 号线均约 2h07–2h10，为高德规划实测，元旦班次以公交当日公告为准。<br>
+  <b>数据来源</b>　车次与余票：12306 官方接口，2026-12-18 首查、12-19 复核、12-23 21:40 再核（2027-01-01：C583 放票 17 张、C650 放票 14 张、C518 成都东 12:11 售罄）。交通用时：高德地图路径规划实算，平日路况，元旦请每段多留 10–15 分钟。场馆开放与预约：各馆官方公告；博物馆周五 9:00–20:30，科技馆 12/29 17:00 放票。日落：天文计算（30.657°N, 104.066°E）约 18:12，亮灯 18:20 后（以景区当日为准）。回程 302 路：万盛站末班 21:15、崇州侧 20:00 收车，间隔 20–30 分钟；东门市井 7/4 号线、双子塔 18 号线均约 2h07–2h10，为高德规划实测，元旦班次以公交当日公告为准。<br>
   7–8 人规则：12306 单笔订单最多 5 人；打车按每车 4 名乘客计。余票随时变化，请以 12306 购票页为准。
 </footer>
 
